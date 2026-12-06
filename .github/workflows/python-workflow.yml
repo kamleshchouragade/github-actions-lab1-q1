@@ -1,19 +1,16 @@
-name: CI
+name: Scheduled and Manual Workflow
 
 on:
-  push:  
+  schedule:
+    - cron: "* * * * *"   # every minute (UTC)
+  workflow_dispatch:       # manual "Run workflow" button
 
 jobs:
-  build:
+  run:
     runs-on: ubuntu-latest
-
     steps:
-    - name: Set up Python 3.11
-      uses: actions/setup-python@v5
-      with:
-        python-version: 3.11
+      - name: Print trigger and time
+        run: |
+          echo "Triggered by: ${{ github.event_name }}"
+          echo "Current time (UTC): $(date -u)"
 
-    - name: Install dependencies
-      if: hashFiles('requirements.txt') != ''
-      run: |
-        pip install -r requirements.txt
