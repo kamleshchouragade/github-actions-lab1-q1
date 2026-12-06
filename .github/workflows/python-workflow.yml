@@ -2,8 +2,8 @@ name: Scheduled and Manual Workflow
 
 on:
   schedule:
-    - cron: "* * * * *"   # every minute (UTC)
-  workflow_dispatch:       # manual "Run workflow" button
+    - cron: "*/5 * * * *"   # every 5 minutes (UTC)
+  workflow_dispatch:         # manual "Run workflow" button
 
 jobs:
   run:
@@ -13,4 +13,3 @@ jobs:
         run: |
           echo "Triggered by: ${{ github.event_name }}"
           echo "Current time (UTC): $(date -u)"
-
